@@ -1764,6 +1764,7 @@ const listings = [
   {
     "section": "openings",
     "title": "Amorino Gelato",
+    "supersededBy": "Updated December 3, 2026",
     "area": "Johns Creek",
     "date": "Date TBD · reported Nov 2026",
     "start": "2026-11-11",
@@ -1896,6 +1897,7 @@ const listings = [
     "section": "openings",
     "title": "Thicc Burger",
     "area": "Austell",
+    "supersededBy": "Updated December 3, 2026",
     "date": "Fall 2026",
     "start": "2026-11-11",
     "tags": [
@@ -1960,6 +1962,7 @@ const listings = [
     "section": "openings",
     "title": "Bearly Awake Coffee",
     "area": "Edgewood",
+    "supersededBy": "Updated December 3, 2026",
     "date": "Early 2027",
     "start": "2026-11-11",
     "tags": [
@@ -4708,13 +4711,13 @@ function activeListings(section) {
   const cutoffDate = cutoff.toISOString().slice(0, 10);
   if (section === "cozy") return places.filter(p => p.cozyTypes && p.cozyTypes.length).map(p => ({
     placeId:p.id, isClosed:p.status === "Closed", title:p.name, area:p.neighborhood, address:p.address, start:p.checkedOn || "2026-11-27",
-    date:p.cozyStatus || (p.status === "Saved" ? "Source checked Nov 27, 2026" : p.status),
+    date:p.cozyStatus || (p.status === "Saved" ? "Source checked " + (p.checkedOn || "2026-11-27") : p.status),
     tags:[...p.cozyTypes, ...new Set([p.cozyStatus, p.status === "Saved" ? "" : p.status].filter(Boolean))],
     description:p.cozyNote || p.note || "", source:p.cozySourceLabel || p.sourceLabel || "Venue details",
     url:p.cozySource || p.source, venueName:p.name
   }));
   return listings.filter(item => {
-    if (item.section !== section) return false;
+    if (item.section !== section || item.supersededBy) return false;
     if (item.openedOn) return item.openedOn >= cutoffDate && item.openedOn <= today;
     const sunset = item.expires || item.reviewAfter;
     return !sunset || sunset >= today;
